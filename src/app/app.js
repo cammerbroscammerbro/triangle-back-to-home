@@ -42,6 +42,10 @@
       if (gc.splashScreen) gc.splashScreen = false;
       gc.ac = window.AudioContext ? new AudioContext() : new window.webkitAudioContext();
     });
+
+    document.getElementById('restartButton').addEventListener('click', () => {
+      reset();
+    });
   }
 
   function resize() {
@@ -69,7 +73,7 @@
 
   function reset() {
     scene.reset();
-
+    document.getElementById('gameOverScreen').style.display = 'none';
     gc.paused = false;
   }
 
@@ -92,7 +96,7 @@
       nextLevel(1);
     } else if (character.isDead()) {
       gc.paused = true;
-      reset();
+      document.getElementById('gameOverScreen').style.display = 'flex';
     }
   }
 
