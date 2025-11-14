@@ -42,6 +42,20 @@
       if (gc.splashScreen) gc.splashScreen = false;
       gc.ac = window.AudioContext ? new AudioContext() : new window.webkitAudioContext();
     });
+
+    document.getElementById('restartButton').addEventListener('click', () => {
+      reset();
+    });
+
+    document.getElementById('nextLevelButton').addEventListener('click', () => {
+      nextLevel(1);
+      document.getElementById('levelClearedScreen').style.display = 'none';
+    });
+
+    document.getElementById('replayButton').addEventListener('click', () => {
+      reset();
+      document.getElementById('levelClearedScreen').style.display = 'none';
+    });
   }
 
   function resize() {
@@ -69,7 +83,8 @@
 
   function reset() {
     scene.reset();
-
+    document.getElementById('gameOverScreen').style.display = 'none';
+    document.getElementById('levelClearedScreen').style.display = 'none';
     gc.paused = false;
   }
 
@@ -89,10 +104,11 @@
       nextLevel(-1);
     } else if (character.levelIsCompleted()) {
       gc.paused = true;
-      nextLevel(1);
+      document.getElementById('levelClearedMessage').innerText = `Level ${map.currentLevel() + 1} Cleared`;
+      document.getElementById('levelClearedScreen').style.display = 'flex';
     } else if (character.isDead()) {
       gc.paused = true;
-      reset();
+      document.getElementById('gameOverScreen').style.display = 'flex';
     }
   }
 

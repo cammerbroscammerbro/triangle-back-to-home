@@ -67,6 +67,7 @@ exports.compile = compile();
 exports.compileIndex = compileIndex;
 exports.compileScripts = compileScripts;
 exports.build = series(clean, compile(), compileZip);
+exports['vercel-build'] = series(clean, compile());
 exports.zip = compileZip;
 exports.serve = series(clean, compile(), compileZip, serve);
 exports.default = series(clean, compile(), compileZip);
